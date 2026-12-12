@@ -141,19 +141,23 @@ export default function JasaWebsitePage() {
             </div>
           </div>
 
-          <div aria-hidden className="overflow-hidden rounded-2xl border border-cyan-400/30 shadow-[0_0_40px_rgba(0,245,255,0.15)]">
-            <div className="flex gap-1.5 border-b border-white/10 bg-white/5 px-4 py-3">
-              <span className="h-2 w-2 rounded-full bg-pink-400" />
-              <span className="h-2 w-2 rounded-full bg-amber-400" />
-              <span className="h-2 w-2 rounded-full bg-emerald-400" />
+          <div className="overflow-hidden rounded-2xl border border-cyan-400/30 shadow-[0_0_40px_rgba(0,245,255,0.15)]">
+            <div className="flex items-center justify-between bg-[#1c1410] px-4 py-3">
+              <span className="text-sm font-bold text-amber-100">Roti Hangat</span>
+              <span className="font-mono text-[10px] text-amber-100/60">Menu · Galeri · Kontak</span>
             </div>
-            <div className="relative aspect-video bg-neutral-800">
-              <img src={DEMO_GROUPS[0].thumbnail} alt="" className="h-full w-full object-cover" />
-              <div className="absolute inset-0 flex flex-col justify-end gap-2 bg-gradient-to-t from-black/90 to-transparent p-5">
-                <span className="h-3 w-2/3 rounded bg-white/90" />
-                <span className="h-2 w-1/2 rounded bg-white/40" />
-                <span className="mt-2 h-6 w-28 rounded-full bg-cyan-400" />
+            <div className="relative aspect-video">
+              <img src={DEMO_GROUPS[0].thumbnail} alt="Contoh tampilan website bakery" className="h-full w-full object-cover" />
+              <div className="absolute inset-0 flex flex-col justify-end bg-gradient-to-t from-black/90 via-black/40 to-transparent p-4">
+                <p className="text-lg font-bold text-white">Roti segar setiap pagi</p>
+                <p className="text-xs text-neutral-300">Pesan hari ini, ambil besok.</p>
+                <span className="mt-2 self-start rounded-full bg-amber-400 px-3 py-1 text-xs font-bold text-black">Pesan via WhatsApp</span>
               </div>
+            </div>
+            <div className="grid grid-cols-3 gap-2 bg-[#1c1410] p-3 text-center text-[11px] text-amber-100">
+              {["Roti Gandum", "Croissant", "Kue Ulang Tahun"].map((m) => (
+                <span key={m} className="rounded-lg border border-amber-100/15 px-1 py-2">{m}</span>
+              ))}
             </div>
           </div>
         </section>
