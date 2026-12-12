@@ -17,7 +17,7 @@ const NAV_LINKS = [
   { label: "About", href: "/about" },
 ];
 
-export default function Navbar() {
+export default function Navbar({ tone }: { tone?: "blue" }) {
   const [open, setOpen] = useState(false);
 
   return (
@@ -25,7 +25,7 @@ export default function Navbar() {
       initial={{ y: -40, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
       transition={{ duration: 0.8, ease: "easeOut" }}
-      className="fixed top-0 left-0 z-50 w-full border-b border-white/5 bg-black/40 px-6 py-6 backdrop-blur-md md:px-12"
+      className={`fixed top-0 left-0 z-50 w-full border-b px-6 py-6 backdrop-blur-md md:px-12 ${tone === "blue" ? "border-cyan-400/40 bg-blue-800/95" : "border-white/5 bg-black/40"}`}
     >
       <div className="flex items-center justify-between">
         <Link href="/" className="text-sm font-semibold tracking-widest text-white">

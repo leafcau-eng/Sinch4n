@@ -3,6 +3,7 @@ import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import CtaButton from "@/components/CtaButton";
 import WaButton from "@/components/WaButton";
+import DemoSearch from "@/components/DemoSearch";
 import FloatingWhatsApp from "@/components/FloatingWhatsApp";
 import { DEMO_GROUPS, type DemoGroup } from "@/lib/demoLinks";
 import { getIndustryContent } from "@/lib/industries";
@@ -80,7 +81,7 @@ const FEATURED = 6;
 function DemoCard({ group }: { group: DemoGroup }) {
   const intro = getIndustryContent(group.industri)?.intro;
   return (
-    <li>
+    <li data-cari={`${group.label} ${intro ?? ""}`.toLowerCase()}>
       <Link
         href={`/jasa-website/${group.industri}`}
         className="group flex h-full flex-col overflow-hidden rounded-xl border border-white/10 transition-colors hover:border-cyan-400"
@@ -118,7 +119,7 @@ export default function JasaWebsitePage() {
 
   return (
     <main className="min-h-screen bg-[#0a0a0a] text-neutral-200">
-      <Navbar />
+      <Navbar tone="blue" />
       <div className="mx-auto max-w-5xl px-6 pt-32 pb-24">
         {/* Hero */}
         <section className="grid items-center gap-10 md:grid-cols-2">
@@ -156,6 +157,7 @@ export default function JasaWebsitePage() {
         <section id="contoh" className="mt-20 scroll-mt-28">
           <h2 className={H2}>Contoh Website per Jenis Usaha</h2>
           <p className="mt-3 text-neutral-400">Pilih yang paling dekat dengan bisnis Anda, lalu coba demonya.</p>
+          <DemoSearch />
           <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {DEMO_GROUPS.slice(0, FEATURED).map((g) => (
               <DemoCard key={g.industri} group={g} />
@@ -176,22 +178,23 @@ export default function JasaWebsitePage() {
         </section>
 
         {/* Layanan dan harga */}
-        <section className="mt-20">
-          <h2 className={H2}>Paket dan Harga</h2>
-          <ul className="mt-6 grid gap-4 md:grid-cols-3">
+        <section className="mt-20 rounded-3xl border border-blue-400/40 bg-gradient-to-b from-blue-900/60 to-blue-950/20 p-5 md:p-8">
+          <h2 className="text-center font-display text-2xl font-bold text-white md:text-3xl">Paket dan Harga</h2>
+          <p className="mt-2 text-center text-sm text-blue-200">Mulai Rp799.000. Pilih sesuai kebutuhan bisnis Anda.</p>
+          <ul className="mt-8 grid gap-5 md:grid-cols-3">
             {PACKAGES.map((p) => (
               <li
                 key={p.nama}
-                className={`flex flex-col rounded-2xl border p-6 ${p.utama ? "border-cyan-400 bg-cyan-400/[0.06]" : "border-white/10"}`}
+                className={`flex flex-col rounded-2xl border-2 p-6 text-center ${p.utama ? "border-cyan-300 bg-blue-700 shadow-[0_0_40px_rgba(0,245,255,0.35)]" : "border-blue-400/40 bg-[#0a0f1f]"}`}
               >
                 {p.utama && (
-                  <span className="mb-3 self-start rounded-full bg-cyan-400 px-3 py-1 font-mono text-[10px] font-bold uppercase text-black">
+                  <span className="mb-3 self-center rounded-full bg-amber-400 px-4 py-1 font-mono text-[11px] font-bold uppercase text-black">
                     Rekomendasi
                   </span>
                 )}
-                <h3 className="font-mono text-sm uppercase tracking-wide text-neutral-300">{p.nama}</h3>
-                <p className="mt-2 font-display text-2xl font-bold text-white">{p.harga}</p>
-                <p className="mt-3 mb-6 text-sm text-neutral-400">{p.isi}</p>
+                <h3 className="font-mono text-sm font-bold uppercase tracking-wide text-cyan-200">{p.nama}</h3>
+                <p className="mt-3 font-display text-3xl font-black text-white">{p.harga}</p>
+                <p className="mt-3 mb-6 text-sm text-blue-100">{p.isi}</p>
                 <WaButton
                   message={`Halo, saya tertarik dengan paket ${p.nama} (${p.harga}).`}
                   trackLabel={`Jasa Website Paket ${p.nama}`}
@@ -204,11 +207,11 @@ export default function JasaWebsitePage() {
               </li>
             ))}
           </ul>
-          <ul className="mt-4 grid gap-4 md:grid-cols-2">
+          <ul className="mt-5 grid gap-4 md:grid-cols-2">
             {ADVANCED.map((p) => (
-              <li key={p.nama} className="flex justify-between rounded-xl border border-white/10 px-5 py-4 font-mono text-sm">
+              <li key={p.nama} className="flex items-center justify-between rounded-xl border border-blue-400/40 bg-[#0a0f1f] px-5 py-4 font-mono text-sm">
                 <span className="text-white">{p.nama}</span>
-                <span className="text-cyan-400">mulai {p.harga}</span>
+                <span className="font-bold text-cyan-300">mulai {p.harga}</span>
               </li>
             ))}
           </ul>
