@@ -87,7 +87,7 @@ function DemoCard({ group }: { group: DemoGroup }) {
         className="group flex h-full flex-col overflow-hidden rounded-xl border border-white/10 transition-colors hover:border-cyan-400"
       >
         {group.thumbnail && (
-          <div className="relative h-36 w-full overflow-hidden bg-neutral-800">
+          <div className="relative aspect-[4/3] w-full overflow-hidden bg-neutral-800">
             <img
               src={group.thumbnail}
               alt={group.label}
@@ -96,10 +96,10 @@ function DemoCard({ group }: { group: DemoGroup }) {
             />
           </div>
         )}
-        <div className="flex flex-1 flex-col px-4 py-3">
+        <div className="flex flex-1 flex-col px-3 py-3 md:px-4">
           <span className="font-mono text-sm font-bold text-white group-hover:text-cyan-400">{group.label}</span>
-          {intro && <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-neutral-400">{intro}</p>}
-          <span className="mt-3 font-mono text-[11px] uppercase tracking-wide text-cyan-400">Lihat contoh →</span>
+          {intro && <p className="mt-1 line-clamp-2 text-[11px] leading-relaxed text-neutral-400 md:text-xs">{intro}</p>}
+          <span className="mt-auto pt-3 font-mono text-[11px] font-bold uppercase tracking-wide text-cyan-400">Lihat demo →</span>
         </div>
       </Link>
     </li>
@@ -158,7 +158,7 @@ export default function JasaWebsitePage() {
           <h2 className={H2}>Contoh Website per Jenis Usaha</h2>
           <p className="mt-3 text-neutral-400">Pilih yang paling dekat dengan bisnis Anda, lalu coba demonya.</p>
           <DemoSearch />
-          <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <ul className="mt-6 grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-4 lg:grid-cols-4">
             {DEMO_GROUPS.slice(0, FEATURED).map((g) => (
               <DemoCard key={g.industri} group={g} />
             ))}
@@ -169,7 +169,7 @@ export default function JasaWebsitePage() {
               <span className="group-open/all:hidden">Lihat semua {DEMO_GROUPS.length} kategori</span>
               <span className="hidden group-open/all:inline">Tutup daftar</span>
             </summary>
-            <ul className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            <ul className="mt-3 grid grid-cols-2 gap-3 md:mt-4 md:grid-cols-3 md:gap-4 lg:grid-cols-4">
               {DEMO_GROUPS.slice(FEATURED).map((g) => (
                 <DemoCard key={g.industri} group={g} />
               ))}
