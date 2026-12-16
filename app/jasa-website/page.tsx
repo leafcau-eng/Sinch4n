@@ -4,6 +4,7 @@ import Navbar from "@/components/Navbar";
 import CtaButton from "@/components/CtaButton";
 import WaButton from "@/components/WaButton";
 import DemoSearch from "@/components/DemoSearch";
+import { kelompokDari } from "@/lib/katalogKelompok";
 import FloatingWhatsApp from "@/components/FloatingWhatsApp";
 import { DEMO_GROUPS, type DemoGroup } from "@/lib/demoLinks";
 import { getIndustryContent } from "@/lib/industries";
@@ -81,7 +82,7 @@ const FEATURED = 6;
 function DemoCard({ group }: { group: DemoGroup }) {
   const intro = getIndustryContent(group.industri)?.intro;
   return (
-    <li data-cari={`${group.label} ${intro ?? ""}`.toLowerCase()}>
+    <li data-cari={`${group.label} ${intro ?? ""}`.toLowerCase()} data-kelompok={kelompokDari(group.industri)}>
       <Link
         href={`/jasa-website/${group.industri}`}
         className="group flex h-full flex-col overflow-hidden rounded-xl border border-white/10 transition-colors hover:border-cyan-400"
