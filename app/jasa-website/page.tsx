@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import CtaButton from "@/components/CtaButton";
@@ -11,7 +12,7 @@ import { getIndustryContent } from "@/lib/industries";
 
 const TITLE = "Jasa Pembuatan Website Bisnis";
 const DESCRIPTION =
-  "Jasa pembuatan website bisnis mulai Rp799.000. Lihat contoh demo sesuai jenis usaha Anda, lalu konsultasi lewat WhatsApp.";
+  "Jasa pembuatan website bisnis mulai Rp499.000. Lihat contoh demo sesuai jenis usaha Anda, lalu konsultasi lewat WhatsApp.";
 const WA_MESSAGE = "Halo, saya ingin konsultasi pembuatan website.";
 
 export const metadata: Metadata = {
@@ -27,14 +28,14 @@ export const metadata: Metadata = {
 };
 
 const PACKAGES = [
-  { nama: "Starter", harga: "Rp799.000", isi: "Website sederhana menggunakan subdomain.", utama: false },
-  { nama: "Landing Page", harga: "Rp1.200.000", isi: "Domain .com, hosting 12 bulan, dan SSL.", utama: true },
-  { nama: "Website Bisnis", harga: "Rp2.200.000", isi: "Website multi-halaman untuk kebutuhan bisnis.", utama: false },
+  { nama: "Starter", harga: "Rp499.000", isi: "Website sederhana untuk memperkenalkan bisnis Anda. Hosting gratis, domain .my.id, dan Google Maps.", utama: false },
+  { nama: "Landing Page", harga: "Rp1.200.000", isi: "Halaman promosi yang mengarahkan pelanggan ke WhatsApp. Google Maps dan tombol WhatsApp.", utama: true },
+  { nama: "Website Bisnis", harga: "Rp2.000.000", isi: "Website profesional untuk menampilkan profil, layanan, dan informasi bisnis. Google Maps dan tombol WhatsApp.", utama: false },
 ];
 
 const ADVANCED = [
-  { nama: "Toko Online", harga: "Rp4,9 juta" },
-  { nama: "Company Profile", harga: "Rp5,5 juta" },
+  { nama: "Toko Online", harga: "Rp4 juta" },
+  { nama: "Company Profile", harga: "Rp5 juta" },
 ];
 
 const STEPS = [
@@ -60,7 +61,7 @@ const FAQS = [
   },
   {
     q: "Apakah domain dan hosting sudah termasuk?",
-    a: "Paket Landing Page sudah termasuk domain .com, hosting 12 bulan, dan SSL. Paket Starter menggunakan subdomain. Untuk paket lain, rinciannya dijelaskan saat konsultasi.",
+    a: "Paket Starter sudah termasuk hosting gratis dan domain .my.id. Untuk paket lain, ketentuan domain dan hosting dijelaskan saat konsultasi.",
   },
   {
     q: "Bagaimana sistem pembayarannya?",
@@ -68,7 +69,7 @@ const FAQS = [
   },
   {
     q: "Apakah bisa revisi?",
-    a: "Ada tahap review sebelum website dipublikasikan. Batas revisi disepakati di awal.",
+    a: "Bisa. Ada garansi 6 bulan dengan 2x revisi per bulan, dan tahap review sebelum website dipublikasikan.",
   },
   {
     q: "Jenis usaha saya tidak ada di daftar contoh, bagaimana?",
@@ -119,9 +120,13 @@ export default function JasaWebsitePage() {
   };
 
   return (
-    <main className="min-h-screen bg-[#0a0a0a] text-neutral-200">
+    <main className="relative min-h-screen overflow-hidden bg-[#0a0a0a] text-neutral-200">
       <Navbar tone="blue" />
-      <div className="mx-auto max-w-5xl px-6 pt-32 pb-24">
+      <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-[46rem]">
+        <Image src="/images/hero-bg.jpg" alt="" fill priority sizes="100vw" className="object-cover object-[75%_center] opacity-35" />
+        <div className="absolute inset-0 bg-gradient-to-b from-[#0a0a0a]/50 via-[#0a0a0a]/60 to-[#0a0a0a]" />
+      </div>
+      <div className="relative mx-auto max-w-5xl px-6 pt-32 pb-24">
         {/* Hero */}
         <section className="grid items-center gap-10 md:grid-cols-2">
           <div>
@@ -131,7 +136,7 @@ export default function JasaWebsitePage() {
             </h1>
             <p className="mt-5 leading-relaxed text-neutral-300">
               Saya bantu bisnis punya website yang membangun kepercayaan, menampilkan layanan dengan jelas, dan
-              memudahkan calon pelanggan menghubungi Anda. Mulai Rp799.000.
+              memudahkan calon pelanggan menghubungi Anda. Mulai Rp499.000.
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <WaButton message={WA_MESSAGE} trackLabel="Jasa Website Hero">
@@ -181,7 +186,7 @@ export default function JasaWebsitePage() {
         {/* Layanan dan harga */}
         <section className="mt-20 rounded-3xl border border-blue-400/40 bg-gradient-to-b from-blue-900/60 to-blue-950/20 p-5 md:p-8">
           <h2 className="text-center font-display text-2xl font-bold text-white md:text-3xl">Paket dan Harga</h2>
-          <p className="mt-2 text-center text-sm text-blue-200">Mulai Rp799.000. Pilih sesuai kebutuhan bisnis Anda.</p>
+          <p className="mt-2 text-center text-sm text-blue-200">Mulai Rp499.000. Pilih sesuai kebutuhan bisnis Anda.</p>
           <ul className="mt-8 grid gap-5 md:grid-cols-3">
             {PACKAGES.map((p) => (
               <li
@@ -216,6 +221,9 @@ export default function JasaWebsitePage() {
               </li>
             ))}
           </ul>
+          <p className="mt-5 text-center text-sm text-blue-100">
+            <span className="font-bold text-cyan-300">Garansi 6 bulan</span> (2x revisi per bulan) · Harga transparan, tanpa biaya tersembunyi
+          </p>
         </section>
 
         {/* Proses */}
