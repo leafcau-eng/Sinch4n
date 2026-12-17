@@ -9,6 +9,7 @@
 
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import Image from "next/image";
 import Link from "next/link";
 
 const NAV_LINKS = [
@@ -28,8 +29,14 @@ export default function Navbar({ tone }: { tone?: "blue" }) {
       className={`fixed top-0 left-0 z-50 w-full border-b px-6 py-6 backdrop-blur-md md:px-12 ${tone === "blue" ? "border-cyan-400/40 bg-blue-800/95" : "border-white/5 bg-black/40"}`}
     >
       <div className="flex items-center justify-between">
-        <Link href="/" className="text-sm font-semibold tracking-widest text-white">
-          SCH
+        <Link href="/" aria-label="SCH Digital Agency" className="flex items-center gap-3 text-white">
+          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-cyan-400/30 bg-[#0a1230]">
+            <Image src="/images/logo-s.png" alt="" width={26} height={28} />
+          </span>
+          <span className="flex flex-col leading-none">
+            <span className="text-sm font-bold tracking-widest">SCH</span>
+            <span className="mt-1 font-mono text-[9px] uppercase tracking-[0.25em] text-cyan-200/80">Digital Agency</span>
+          </span>
         </Link>
 
         {/* Desktop/tablet: sama persis nav lama, cuma di-gate ke lg+ */}
